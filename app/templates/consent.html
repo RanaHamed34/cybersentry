@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Content you submit will be analyzed by AI models and results may be stored.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="mb-2"><input type="checkbox" name="agree" required> I agree</label>
+  <button class="btn btn-primary w-100">Continue</button>
+</form>
+{% endblock %}

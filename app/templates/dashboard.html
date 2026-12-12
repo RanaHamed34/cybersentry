@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Welcome, {{ current_user.name }}.</p>
+<p class="text-muted">Scan features come in the next sprint.</p>
+<form method="post" action="{{ url_for('auth.logout') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button class="btn btn-outline-secondary">Logout</button>
+</form>
+{% endblock %}
