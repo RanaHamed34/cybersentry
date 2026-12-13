@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
+<h4 class="text-center mb-1">Welcome back</h4>
+<p class="text-center text-muted mb-4">Sign in to your account</p>
 <form method="post">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <input class="form-control mb-2" name="email" type="email" placeholder="Email" required>
-  <input class="form-control mb-2" name="password" type="password" placeholder="Password" required>
+  <input class="form-control mb-3" name="email" type="email" placeholder="Email" required>
+  <input class="form-control mb-3" name="password" type="password" placeholder="Password" required>
   <button class="btn btn-primary w-100">Sign In</button>
 </form>
-<a href="{{ url_for('auth.signup') }}">Create account</a>
+<p class="text-center mt-3 mb-0">
+  New here? <a href="{{ url_for('auth.signup') }}">Create account</a>
+</p>
 {% endblock %}
