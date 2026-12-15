@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="text-center mb-1">My Profile</h4>
+<p class="text-center text-muted mb-4">View and update your details</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="form-label">Full name</label>
+  <input class="form-control mb-3" name="name" value="{{ current_user.name }}" required>
+  <label class="form-label">Email</label>
+  <input class="form-control mb-3" name="email" type="email" value="{{ current_user.email }}" required>
+  <button class="btn btn-primary w-100">Save Changes</button>
+</form>
+<a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary w-100 mt-2">Back to Dashboard</a>
+{% endblock %}

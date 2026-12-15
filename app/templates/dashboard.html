@@ -9,6 +9,7 @@
   <div class="list-group-item d-flex justify-content-between">🖼️ Check Image <span class="badge bg-secondary">Coming soon</span></div>
 </div>
 
+<a href="{{ url_for('main.profile') }}" class="btn btn-primary w-100 mb-2">👤 My Profile</a>
 <form method="post" action="{{ url_for('auth.logout') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <button class="btn btn-outline-secondary w-100">Logout</button>
